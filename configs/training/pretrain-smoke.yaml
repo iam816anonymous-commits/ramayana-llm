@@ -5,6 +5,7 @@ experiment:
   seed: 1234
   deterministic: true
 data:
+  source_config: configs/data/first-corpus.yaml
   train_manifest: data/manifests/train.jsonl
   validation_manifest: data/manifests/validation.jsonl
   tokenizer_path: artifacts/tokenizer/tokenizer.model
