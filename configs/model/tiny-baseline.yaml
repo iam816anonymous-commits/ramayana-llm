@@ -1,0 +1,17 @@
+# Experimental placeholder. Confirm corpus + hardware before any real run.
+# Architecture: decoder-only Transformer, all weights randomly initialized.
+model:
+  name: ramayana_tiny_baseline
+  architecture: decoder_only_transformer
+  vocab_size: 2048 # replaced from trained tokenizer metadata at runtime
+  context_length: 256 # smoke-test value; benchmark before increasing
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  d_ff: 512
+  dropout: 0.1
+  norm: layer_norm # compare RMSNorm only as a controlled ablation
+  positional_encoding: learned # baseline; compare RoPE only as a separate experiment
+  tie_embeddings: true
+  init_seed: 1234
+  pretrained_weights: null
