@@ -151,3 +151,45 @@ Version independently:
 - API contract
 
 A response must identify the model and knowledge-index versions used. A model checkpoint without its tokenizer, data manifest, config, and code revision is not a reproducible artifact.
+
+
+## 7. Research-informed training and experiment subsystem
+
+Training is organized as explicit stages, not one opaque script:
+
+```
+approved records
+   -> corpus profile + split manifests
+   -> tokenizer experiment
+   -> fixed token stream + data fingerprint
+   -> random-init model + config
+   -> causal pretraining
+   -> checkpoint evaluation
+   -> reviewed evidence-conditioned task training
+   -> grounded QA evaluation
+   -> promoted model artifact
+```
+
+### Run manifest
+
+Each run should persist:
+- run ID, timestamp, git revision, exact command
+- model/training config and config hash
+- source manifest and split hashes
+- tokenizer artifact/version/hash
+- fixed data-order seed and model random seed
+- PyTorch, Python, OS, hardware, precision
+- tokens seen, steps, train/validation metrics, throughput and peak memory
+- checkpoint paths/hashes and evaluation report
+
+### Checkpoint lifecycle
+
+Save initialization and configurable early checkpoints, then widen intervals. Retain a rolling set plus manually promoted checkpoints. For resumable training, save optimizer/scheduler state, RNG states, data cursor/order, and model config alongside weights. Evaluate the same development probes at selected checkpoints to observe learning progress.
+
+### Stage boundary
+
+Pretraining teaches next-token distribution over the approved corpus. Task training teaches answer formats and evidence-conditioned behavior. Do not merge these stages into one dataset without a controlled experiment and separate evaluation.
+
+### Local implementation boundary
+
+Initial implementation: ordinary PyTorch, one process, Windows virtual environment, no Docker requirement. OLMo-core/Nanotron/distributed features are references, not dependencies. Add complexity only after profiling proves the local trainer is a bottleneck.
