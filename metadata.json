@@ -1,0 +1,8 @@
+{
+  "name": "Ramayana AI",
+  "description": "Source-grounded Ramayana corpus workbench, exact verse lookup, lexical retrieval, and citation-validated Q&A engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

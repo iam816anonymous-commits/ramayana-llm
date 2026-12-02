@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ramayana AI</string>
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_corpus">Corpus</string>
+    <string name="nav_sources">Sources</string>
+    <string name="nav_lab">Model Lab</string>
+    <string name="hero_banner_desc">Ancient Sanskrit palm-leaf manuscripts and brass stylus</string>
+    <string name="error_invalid_request">Please enter a question or verse coordinate to inspect.</string>
+    <string name="error_evidence_insufficient">Insufficient evidence in approved sources to answer safely.</string>
+</resources>

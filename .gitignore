@@ -1,23 +1,13 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyd
-.Python
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# Environments
-.venv/
-venv/
-env/
-ENV/
+# Android / Gradle
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+captures/
+.navigation/
 
 # Local configuration and secrets
 .env
@@ -33,8 +23,9 @@ data/interim/**
 !data/interim/.gitkeep
 data/processed/**
 !data/processed/.gitkeep
-
-# Training outputs and large assets
+/data/manifests/train.jsonl
+/data/manifests/validation.jsonl
+/data/manifests/dev_benchmark.jsonl
 checkpoints/
 runs/
 logs/
@@ -45,15 +36,3 @@ logs/
 *.onnx
 *.gguf
 *.bin
-
-# Editor / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-*.swp
-
-# Generated corpus manifests contain source text; keep them local
-/data/manifests/train.jsonl
-/data/manifests/validation.jsonl
-/data/manifests/dev_benchmark.jsonl

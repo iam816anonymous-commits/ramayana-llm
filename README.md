@@ -1,191 +1,32 @@
-# Ramayana LLM
+# Ramayana AI (Android)
 
-A research and engineering project to build a compact, Ramayana-specific language model **from random initialization**, with a source-grounded knowledge system and a future integration path for the Ramayana Map Android application.
+An Android (Kotlin + Jetpack Compose) rewrite of **Ramayana LLM** — a source-grounded Ramayana corpus workbench, exact verse lookup tool, lexical retrieval engine, and citation-validated Q&A client with strict abstention.
 
-> **Core constraint:** No pretrained foundation-model weights. The tokenizer, model parameters, training pipeline, checkpoints, evaluation suite, and inference stack are developed for this project. Third-party software libraries may be used; they are not pretrained AI models.
+> **Core constraint:** No pretrained foundation-model weights are bundled or invoked. Retrieval is authoritative, editions remain strictly separated, and unsupported questions explicitly abstain.
 
-## Project goals
+## Features
 
-- Train a small decoder-only Transformer from randomly initialized parameters.
-- Build a reproducible tokenizer and dataset pipeline from explicitly approved Ramayana source editions.
-- Preserve edition identity, Kanda/Sarga/verse numbering, original text, translations, and provenance.
-- Answer narrow scripture questions using retrieval-backed evidence rather than expecting a small model to memorize the entire corpus.
-- Abstain when available evidence does not support an answer.
-- Provide deterministic, inspectable outputs with verse-level citations.
-- Expose a versioned API for eventual Ramayana Map integration.
-- Keep research, data preparation, and inference possible on Windows without requiring Docker.
+- **Workbench (Grounded Q&A, Exact Lookup & Lexical Search):**
+  - Source/edition scope filters (`venkatreddy_ramayana_book`, `ashutosh_valmiki_dataset`, and blocked audit-only `vishvasa_ramayanam`).
+  - Optional active reader verse context (explicitly opt-in, never silently treated as evidence).
+  - Citation-validated deterministic answering with `EVIDENCE_INSUFFICIENT` / `SOURCE_NOT_ALLOWED` abstention and verbatim quoted citations.
+  - Exact Kanda / Sarga / Verse reference resolver (`GET /v1/verses/{source_id}/{kanda}/{sarga}/{verse}` contract).
+- **Corpus Builder & Dataset Inspector:**
+  - Kotlin port of the corpus ingestion pipeline: Unicode NFC normalization, whitespace collapsing, Devanagari/ASCII `॥k-s-v॥` coordinate parsing, SHA-256 checksums, duplicate provenance retention, and deterministic Kanda/Sarga train/validation splitting.
+  - Supports rebuilding the bundled synthetic fixture corpus (`fixture-v1`) or importing local Venkatreddy-schema JSON files via Android's zero-permission Document Picker (`OpenDocument`), persisted locally with Room.
+- **Source Registry & Governance:**
+  - Inspects `source_registry.json` entries, reported verse counts, deduplication groups, rights/license statuses, and excluded derivative warnings (`lakshaykumar-smartdata/Valmiki_Ramayan_Dataset`).
+- **Model Lab & API Contract:**
+  - Interactive parameter & memory estimator for `configs/model/tiny-baseline.yaml` (`ramayana_tiny_baseline`, `pretrained_weights: null`).
+  - Training smoke specs (`pretrain-smoke.yaml`, `task-training.yaml`), M0–M10 roadmap, ADR-001..ADR-010, and an optional `/v1/health` server probe configured via `.env` (`RAMAYANA_API_HOST`, `RAMAYANA_API_PORT`).
 
-## Non-goals
+## Building
 
-- Recreating GPT-scale general intelligence.
-- Claiming historical or theological certainty where sources disagree.
-- Mixing editions or silently harmonizing their numbering.
-- Training on scraped, unapproved, or provenance-free text.
-- Treating generated model text as scripture.
-- Requiring a cloud service for the eventual offline reading experience.
-
-## Architecture at a glance
-
-```text
-Approved source editions
-        |
-        v
-Source registry + license/provenance manifest
-        |
-        v
-Parsing -> normalization -> validation -> canonical records
-        |                                  |
-        v                                  v
-Language-model corpus                 Knowledge corpus
-        |                                  |
-        v                                  v
-Tokenizer -> Transformer           Exact/lexical retrieval
-        |                           + semantic retrieval (later)
-        v                           + entity/event graph
-Pretraining + task training                |
-        |                                  |
-        +---------------+------------------+
-                        v
-                Evidence assembler
-                        |
-                Answering / abstention
-                        |
-                 Versioned API
-                        |
-                 Ramayana Map app
+```bash
+gradle assembleDebug
+gradle :app:testDebugUnitTest
 ```
-
-The model and knowledge engine are separate components. A small model trained on a limited corpus should not be expected to retain every fact. Retrieval is the authoritative path to source evidence; the model is a controlled language-generation component.
-
-## Repository map
-
-See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the complete roadmap and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component boundaries.
-
-```text
-ramayana-llm/
-├── README.md
-├── LICENSE
-├── pyproject.toml
-├── .gitignore
-├── .env.example
-├── configs/
-│   ├── model/
-│   ├── training/
-│   └── data/
-├── docs/
-│   ├── PROJECT_PLAN.md
-│   ├── ARCHITECTURE.md
-│   ├── DATA_GOVERNANCE.md
-│   ├── MODEL_CARD.md
-│   ├── EVALUATION_PLAN.md
-│   ├── API_CONTRACT.md
-│   └── DECISIONS.md
-├── data/
-│   ├── README.md
-│   ├── manifests/
-│   ├── raw/                 # ignored; never commit source dumps by default
-│   ├── interim/             # ignored generated files
-│   ├── processed/           # ignored generated files
-│   └── fixtures/            # tiny synthetic test fixtures only
-├── scripts/
-│   ├── validate_environment.py
-│   └── inspect_dataset.py
-├── src/ramayana_ai/
-│   ├── __init__.py
-│   ├── config/
-│   ├── data/
-│   ├── tokenizer/
-│   ├── model/
-│   ├── training/
-│   ├── evaluation/
-│   ├── knowledge/
-│   ├── inference/
-│   └── api/
-├── tests/
-│   ├── unit/
-│   ├── integration/
-│   └── fixtures/
-├── experiments/
-│   └── README.md
-├── checkpoints/             # ignored; model weights are not source code
-└── .github/workflows/
-    └── ci.yml
-```
-
-## Development principles
-
-1. **Source fidelity:** every scripture record has a source ID and stable source-local reference.
-2. **No silent merging:** editions remain distinct; cross-edition links are explicit mappings.
-3. **Reproducibility:** configs, seeds, code revision, data-manifest hash, tokenizer version, and checkpoint metadata travel with every run.
-4. **Leakage control:** evaluation questions and answer targets are split by narrative unit/source grouping, not random overlapping chunks.
-5. **Evidence first:** exact verse lookup and retrieval happen before answer generation.
-6. **Abstention is a feature:** unsupported questions should return a clear insufficient-evidence result.
-7. **Small experiments first:** establish data quality and baselines before increasing model size.
-8. **No fabricated metrics:** report measured results only, with the evaluation set and command recorded.
-9. **Windows-first developer experience:** use Python virtual environments and documented PowerShell commands; Docker is not required.
-10. **Privacy and safety:** never commit API keys, private user data, raw copyrighted dumps, or large model weights.
-
-## Initial technical direction
-
-- Language: Python 3.11 or 3.12 initially; pin and test the selected version before expanding support.
-- ML framework: PyTorch.
-- First model: decoder-only Transformer, randomly initialized.
-- Initial model scale: configurable small baseline, approximately 10M parameters; do not lock the project to a larger model until hardware and corpus measurements justify it.
-- Tokenizer: train from approved corpus only; compare a compact subword tokenizer against a character/byte baseline.
-- Initial context length: configurable, begin conservatively (e.g. 512 tokens).
-- Retrieval: exact reference lookup first; lexical retrieval next; vector retrieval only after a meaningful evaluation set exists.
-- API: FastAPI, versioned under `/v1`.
-- Persistence: portable files for experiments; choose production storage only after corpus size and query patterns are measured.
-
-These are starting hypotheses, not measured performance claims. See the project plan for gates before each expansion.
-
-## Quick start
-
-Use PowerShell on Windows:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-python scripts/validate_environment.py
-pytest
-```
-
-The project scaffold intentionally does not download model weights or source corpora. Dataset ingestion and training are added only after the source registry and data contract are validated.
-
-## Data policy
-
-Do not commit full source texts until their licenses and redistribution permissions have been checked. Keep source manifests, checksums, acquisition notes, parser versions, and permitted local paths. See [DATA_GOVERNANCE.md](docs/DATA_GOVERNANCE.md).
-
-## Status
-
-**Phase 0 — project foundation.** This repository currently contains the planning and engineering scaffold. No model has been trained, no corpus has been ingested, and no capability or accuracy claim is made yet.
 
 ## License
 
-The repository's software license does not grant rights to third-party scripture editions or translations. See [LICENSE](LICENSE) and the data governance policy.
-
-
-## Research and training plan
-
-The open-model study and reusable methods are documented in:
-- [Research reference models](docs/RESEARCH_REFERENCE_MODELS.md) — OLMo-core, Pythia, SmolLM, TinyStories; what to borrow and what not to copy.
-- [Experiment design](docs/EXPERIMENT_DESIGN.md) — corpus stages, controlled training, checkpoint policy, ablations, promotion gates.
-- [Updated project plan](docs/PROJECT_PLAN.md) — phase and milestone roadmap.
-
-Starter configs are in `configs/model/` and `configs/training/`. They are **smoke-test placeholders**, not tuned recipes. Final model scale and training hyperparameters remain undecided until the approved corpus and hardware are measured.
-
-The training strategy is: **random initialization → reproducible causal pretraining → reviewed evidence-conditioned task training → benchmarked release → gated continual updates**. User conversations do not directly update model weights.
-
-
-## Dataset selection
-
-The selected source repositories and duplicate/rights policy are documented in [Dataset Selection](docs/DATASET_SELECTION.md) and tracked in [source_registry.json](data/manifests/source_registry.json). To clone source files for local inspection (not training approval):
-
-```powershell
-python scripts/fetch_sources.py
-python scripts/inspect_dataset.py
-```
-
-The source acquisition step does not start training. Do not train or redistribute text until its source-level rights status is approved.
+See [LICENSE](LICENSE). The repository software license does not grant rights to third-party scripture editions or translations.
