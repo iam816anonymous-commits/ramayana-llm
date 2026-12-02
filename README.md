@@ -165,3 +165,15 @@ Do not commit full source texts until their licenses and redistribution permissi
 ## License
 
 The repository's software license does not grant rights to third-party scripture editions or translations. See [LICENSE](LICENSE) and the data governance policy.
+
+
+## Research and training plan
+
+The open-model study and reusable methods are documented in:
+- [Research reference models](docs/RESEARCH_REFERENCE_MODELS.md) — OLMo-core, Pythia, SmolLM, TinyStories; what to borrow and what not to copy.
+- [Experiment design](docs/EXPERIMENT_DESIGN.md) — corpus stages, controlled training, checkpoint policy, ablations, promotion gates.
+- [Updated project plan](docs/PROJECT_PLAN.md) — phase and milestone roadmap.
+
+Starter configs are in `configs/model/` and `configs/training/`. They are **smoke-test placeholders**, not tuned recipes. Final model scale and training hyperparameters remain undecided until the approved corpus and hardware are measured.
+
+The training strategy is: **random initialization → reproducible causal pretraining → reviewed evidence-conditioned task training → benchmarked release → gated continual updates**. User conversations do not directly update model weights.
