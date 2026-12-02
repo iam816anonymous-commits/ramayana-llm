@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "project": "ramayana-llm",
+  "selection_doc": "docs/DATASET_SELECTION.md",
+  "sources": [
+    {
+      "id": "venkatreddy_ramayana_book",
+      "repository": "svenkatreddy/Ramayana_Book",
+      "url": "https://github.com/svenkatreddy/Ramayana_Book",
+      "clone_url": "https://github.com/svenkatreddy/Ramayana_Book.git",
+      "ref": "master",
+      "role": "primary_sanskrit_text_and_verse_alignment",
+      "training_candidate": true,
+      "status": "source_level_rights_review_required",
+      "languages": ["sa", "en", "hi", "te"],
+      "reported_counts": {
+        "sanskrit_verses": 23334,
+        "english_verses": 23075,
+        "hindi_verses": 13030,
+        "telugu_verses": 322
+      },
+      "provenance_note": "README attributes Sanskrit to Sanskrit Wikisource; English to Ashutosh dataset/IIT Kanpur/Gyaandweep; Telugu to Telugu Wikisource CC BY-SA. English overlaps Ashutosh.",
+      "sparse_paths": ["san", "translations"],
+      "dedup_group": "valmiki_critical_edition_aligned"
+    },
+    {
+      "id": "ashutosh_valmiki_dataset",
+      "repository": "Ashutosh-Vijay/Valmiki_Ramayan_Dataset",
+      "url": "https://github.com/Ashutosh-Vijay/Valmiki_Ramayan_Dataset",
+      "clone_url": "https://github.com/Ashutosh-Vijay/Valmiki_Ramayan_Dataset.git",
+      "ref": "main",
+      "role": "structured_shloka_transliteration_translation_explanation",
+      "training_candidate": true,
+      "status": "repo_mit_but_upstream_text_rights_review_required",
+      "languages": ["sa", "en", "iast"],
+      "reported_counts": {
+        "records": 23291
+      },
+      "provenance_note": "README reports M.N. Dutt, IIT Kanpur and Gyaandweep; README also notes merged shlokas, missing translations and pending manual verification.",
+      "sparse_paths": ["data", "README.md", "LICENSE"],
+      "dedup_group": "valmiki_critical_edition_aligned"
+    },
+    {
+      "id": "vishvasa_ramayanam",
+      "repository": "vishvAsa/rAmAyaNam",
+      "url": "https://github.com/vishvAsa/rAmAyaNam",
+      "clone_url": "https://github.com/vishvAsa/rAmAyaNam.git",
+      "ref": "content",
+      "role": "recension_variant_audit_only",
+      "training_candidate": false,
+      "status": "blocked_no_declared_repository_license_found",
+      "languages": ["sa"],
+      "reported_counts": {},
+      "provenance_note": "Repository contains Audichya and Dravida Valmiki text paths; keep readings edition/recension-specific.",
+      "sparse_paths": ["vAlmIkIyam"],
+      "dedup_group": "recension_variants_do_not_merge"
+    }
+  ],
+  "excluded_as_duplicate": {
+    "repository": "lakshaykumar-smartdata/Valmiki_Ramayan_Dataset",
+    "url": "https://github.com/lakshaykumar-smartdata/Valmiki_Ramayan_Dataset",
+    "reason": "Its README says the dataset is sourced from Ashutosh-Vijay/Valmiki_Ramayan_Dataset. Use only for schema/partition cross-checking, not as extra training tokens."
+  }
+}
