@@ -59,3 +59,44 @@
 **Reason:** Model scale cannot compensate for small or poorly curated data and limited compute.
 
 **Consequences:** Early outputs may be weak. This is intentional; the first goal is a reproducible training system, not a demo that overclaims capability.
+
+
+## ADR-007: Borrow methods from open research models, not their weights
+
+**Status:** Accepted
+
+**Decision:** Use OLMo-core for training-system design, Pythia for controlled learning/checkpoint experiments, SmolLM for data-centric staged training, and TinyStories for narrow-domain proof-of-pipeline experiments. Do not import their pretrained weights or tokenizer artifacts.
+
+**Reason:** These projects expose complementary methods; none is a direct recipe for a small scripture-only model.
+
+**Consequences:** Our first implementation remains a simple single-process PyTorch system. Cluster/distributed infrastructure is deferred until measured bottlenecks justify it.
+
+## ADR-008: Benchmark before scale
+
+**Status:** Accepted
+
+**Decision:** Build a reviewed Ramayana benchmark and profile the approved corpus/hardware before choosing final model size, context length, token budget, batch size, or training duration.
+
+**Reason:** Small corpus size and unknown compute make early scale choices speculative.
+
+**Consequences:** Initial YAML values are explicitly smoke-test placeholders. No parameter-count target is a commitment until measurements exist.
+
+## ADR-009: Separate pretraining from task training
+
+**Status:** Accepted
+
+**Decision:** Run causal next-token pretraining first, then a distinct evidence-conditioned task-training stage using reviewed Ramayana QA/explanation examples.
+
+**Reason:** Text continuation and reliable question answering are different objectives.
+
+**Consequences:** Keep datasets, configs, checkpoints, and evaluation results stage-specific. Compare against retrieval-only and deterministic baselines.
+
+## ADR-010: Continual learning is a gated release, not online weight mutation
+
+**Status:** Accepted
+
+**Decision:** New approved source material is incorporated through a versioned training/review/release cycle with replay and regression evaluation. User chats and feedback do not directly update weights.
+
+**Reason:** Uncontrolled online updates can introduce unsupported claims and cause catastrophic forgetting.
+
+**Consequences:** Maintain prior checkpoints, corpus/index versions, and a rollback path.
