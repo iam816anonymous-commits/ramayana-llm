@@ -1,0 +1,33 @@
+# Smoke-test configuration only; not a recommended full-corpus recipe.
+experiment:
+  name: ramayana_pretrain_smoke
+  stage: causal_pretraining
+  seed: 1234
+  deterministic: true
+data:
+  train_manifest: data/manifests/train.jsonl
+  validation_manifest: data/manifests/validation.jsonl
+  tokenizer_path: artifacts/tokenizer/tokenizer.model
+  max_sequence_length: 256
+  data_order_seed: 1234
+training:
+  max_steps: 100
+  batch_size_sequences: 2
+  gradient_accumulation_steps: 1
+  optimizer: AdamW
+  learning_rate: 0.0003 # smoke-test placeholder; tune with measured runs
+  weight_decay: 0.01
+  warmup_steps: 10
+  gradient_clip_norm: 1.0
+  mixed_precision: false
+checkpoint:
+  save_initial: true
+  save_every_steps: 25
+  keep_last: 3
+  output_dir: checkpoints/ramayana_pretrain_smoke
+evaluation:
+  eval_every_steps: 25
+  benchmark_manifest: data/manifests/dev_benchmark.jsonl
+  report_train_validation_loss: true
+  report_tokens_per_second: true
+  report_peak_memory: true
