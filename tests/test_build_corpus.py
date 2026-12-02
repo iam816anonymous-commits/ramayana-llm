@@ -26,3 +26,4 @@ def test_build_dedup_and_manifests(tmp_path: Path, monkeypatch):
     assert stats["records_total"] == 1
     row = json.loads((tmp_path / "manifests/train.jsonl").read_text(encoding="utf-8"))
     assert row["source_id"] == "venkatreddy_ramayana_book"
+    assert len(row["duplicate_provenance"]) == 1
