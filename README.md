@@ -177,3 +177,15 @@ The open-model study and reusable methods are documented in:
 Starter configs are in `configs/model/` and `configs/training/`. They are **smoke-test placeholders**, not tuned recipes. Final model scale and training hyperparameters remain undecided until the approved corpus and hardware are measured.
 
 The training strategy is: **random initialization → reproducible causal pretraining → reviewed evidence-conditioned task training → benchmarked release → gated continual updates**. User conversations do not directly update model weights.
+
+
+## Dataset selection
+
+The selected source repositories and duplicate/rights policy are documented in [Dataset Selection](docs/DATASET_SELECTION.md) and tracked in [source_registry.json](data/manifests/source_registry.json). To clone source files for local inspection (not training approval):
+
+```powershell
+python scripts/fetch_sources.py
+python scripts/inspect_dataset.py
+```
+
+The source acquisition step does not start training. Do not train or redistribute text until its source-level rights status is approved.
