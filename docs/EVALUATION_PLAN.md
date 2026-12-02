@@ -111,3 +111,42 @@ No model checkpoint should be described as ready for Ramayana Map until:
 - citation validation passes
 - unsupported-question behavior is tested
 - resource usage is benchmarked on intended deployment hardware
+
+
+## 6. Learning-progress and model-promotion evaluation
+
+In addition to the suites above, evaluate selected checkpoints throughout training, following the controlled-learning principle used by Pythia. Do not evaluate only the final checkpoint.
+
+### Fixed development probes
+
+Maintain a small development set (not the locked test set) with reviewed examples for:
+- token/script behavior
+- character aliases and explicit relations
+- event ordering
+- verse-conditioned explanation
+- evidence conflict and edition attribution
+- unsupported questions and abstention
+
+Use the same probes at the same token-count checkpoints. Record sample size and per-category results.
+
+### Baseline comparisons
+
+For each QA benchmark version, report at least:
+1. exact/lexical retrieval or direct source lookup;
+2. deterministic/extractive answer;
+3. own model without retrieval (diagnostic only, not canonical);
+4. retrieval + own model with evidence;
+5. retrieval + own model after task training.
+
+The learned model is promoted only if it improves a predeclared useful metric and does not worsen unsupported-claim rate beyond the agreed threshold. If it does not outperform deterministic baselines, keep deterministic answering in the user-facing path.
+
+### Continual-update regression
+
+Every new training release must report:
+- performance on new-source/new-topic examples;
+- performance on previous benchmark slices;
+- edition attribution and citation validity;
+- unsupported claim and abstention metrics;
+- known regressions and rollback checkpoint.
+
+Do not set target values after seeing test results. Declare targets before evaluation; distinguish target, measured result, and release decision.
