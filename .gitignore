@@ -52,3 +52,8 @@ logs/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Generated corpus manifests contain source text; keep them local
+/data/manifests/train.jsonl
+/data/manifests/validation.jsonl
+/data/manifests/dev_benchmark.jsonl
