@@ -34,7 +34,7 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         run(["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
              "--branch", source["ref"], source["clone_url"], str(target)])
-        run(["git", "sparse-checkout", "set", *source["sparse_paths"]], cwd=target)
+        run(["git", "sparse-checkout", "set", "san"], cwd=target)
         print(f"[cloned] {source_id}; registry status: {source['status']}")
     print("Fetch complete. Corpus builder uses Venkatreddy Sanskrit only.")
     return 0
