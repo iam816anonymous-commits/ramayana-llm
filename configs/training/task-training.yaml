@@ -7,7 +7,6 @@ experiment:
 data:
   train_manifest: data/manifests/task_train.jsonl
   validation_manifest: data/manifests/task_validation.jsonl
-  locked_test_manifest: data/manifests/task_test_locked.jsonl
   require_source_evidence: true
   include_evidence_packet_in_input: true
 training:
@@ -24,5 +23,6 @@ checkpoint:
 evaluation:
   eval_every_steps: 25
   evaluate_abstention: true
+  development_benchmark_manifest: data/manifests/task_dev_benchmark.jsonl # never the locked test set
   evaluate_citation_format: true
   evaluate_claim_support: human_review_required
