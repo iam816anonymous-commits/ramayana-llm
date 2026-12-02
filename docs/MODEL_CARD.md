@@ -61,3 +61,11 @@ The Ramayana exists in multiple textual traditions, recensions, translations, an
 ## Update policy
 
 Update this card whenever a model checkpoint is released or when training data, architecture, intended use, evaluation, or known limitations materially change.
+
+## Research-informed development policy
+
+The training process follows the method-level lessons recorded in [Research Reference Models](RESEARCH_REFERENCE_MODELS.md) and [Experiment Design](EXPERIMENT_DESIGN.md): explicit configuration, reproducible data order, selected checkpoint evaluation, data-centric ablations, and distinct pretraining/task-training stages.
+
+New source material is not learned through automatic online updates. It enters through source approval, validation, reviewed task-data creation, training with replay, and regression evaluation. Prior model versions remain available for rollback.
+
+All initial configuration values are smoke-test placeholders. Model size and training duration are not finalized until corpus and hardware profiling are complete.
