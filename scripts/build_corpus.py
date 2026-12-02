@@ -10,7 +10,7 @@ OUTPUT = ROOT / "data/processed/first_corpus"
 MANIFESTS = ROOT / "data/manifests"
 SOURCE_ID = "venkatreddy_ramayana_book"
 EDITION_ID = "venkatreddy_sanskrit_wikisource_aligned"
-MARKER = re.compile(r"॥\s*([0-9]+)-([0-9]+)-([0-9]+)\s*॥\s*$")
+MARKER = re.compile(r"॥\s*([0-9०-९]+)-([0-9०-९]+)-([0-9०-९]+)\s*॥\s*$")
 SPACE = re.compile(r"\s+")
 
 def clean(text: str) -> str:
