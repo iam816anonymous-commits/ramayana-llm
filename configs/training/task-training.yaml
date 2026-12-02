@@ -1,0 +1,28 @@
+# Evidence-conditioned Ramayana task training; values are placeholders.
+experiment:
+  name: ramayana_task_training
+  stage: supervised_task_training
+  seed: 1234
+  base_checkpoint: checkpoints/promoted/base_model
+data:
+  train_manifest: data/manifests/task_train.jsonl
+  validation_manifest: data/manifests/task_validation.jsonl
+  locked_test_manifest: data/manifests/task_test_locked.jsonl
+  require_source_evidence: true
+  include_evidence_packet_in_input: true
+training:
+  max_steps: 100 # placeholder
+  batch_size_sequences: 2
+  gradient_accumulation_steps: 1
+  learning_rate: 0.00005 # placeholder; tune against small validation set
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+checkpoint:
+  save_every_steps: 25
+  keep_last: 3
+  output_dir: checkpoints/ramayana_task_training
+evaluation:
+  eval_every_steps: 25
+  evaluate_abstention: true
+  evaluate_citation_format: true
+  evaluate_claim_support: human_review_required
