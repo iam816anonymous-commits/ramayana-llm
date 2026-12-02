@@ -302,3 +302,40 @@ Acceptance gates:
 ## 6. Current status
 
 All phases are planned. The repository scaffold is not proof that data ingestion, model implementation, training, or integration is complete. Update this section only when deliverables are implemented and acceptance gates have been run.
+
+
+## 7. Research-informed training strategy (added 2026-12-02)
+
+The open-model study is documented in [RESEARCH_REFERENCE_MODELS.md](RESEARCH_REFERENCE_MODELS.md). The operational experiment protocol is [EXPERIMENT_DESIGN.md](EXPERIMENT_DESIGN.md).
+
+### Method choices
+
+- **OLMo-core-inspired:** explicit configs, modular trainer, checkpoint/resume, logging and callbacks; no cluster infrastructure initially.
+- **Pythia-inspired:** fixed data order, reproducible seeds, initialization/early checkpoints, evaluation across training.
+- **SmolLM-inspired:** source-aware data reports, staged pretraining/task training, controlled data-mixture ablations.
+- **TinyStories-inspired:** narrow-domain proof-of-pipeline experiment; no inference that tiny models will perform robust scripture reasoning.
+
+### Updated milestone order
+
+1. Finish source/rights inventory and corpus profile.
+2. Build a reviewed, locked benchmark before model scaling.
+3. Build tokenizer comparisons and choose from measured script coverage/token fertility.
+4. Implement and test tiny random-init Transformer.
+5. Run a short, reproducible pretraining smoke test using the config templates.
+6. Profile and select the first real baseline size from measured corpus/hardware.
+7. Pretrain with fixed token stream and checkpoint evaluations.
+8. Train on reviewed, evidence-conditioned task examples.
+9. Compare learned answer generation with exact/lexical retrieval and deterministic answer baselines.
+10. Enable controlled continual update only after old/new benchmark regression checks.
+
+### Explicit scale rule
+
+The existing 5M–15M and approximately 10M figures are exploratory ranges only. They are not approved production model sizes. Final architecture, context, token budget, batch size, and training duration remain **TBD after corpus and hardware measurement**.
+
+### Experiment artifacts
+
+Every run must include config, git SHA, source-manifest hash, tokenizer hash, data-order seed, random seed, environment/hardware, command, training curves, checkpoint metadata, benchmark report, and failure notes. A checkpoint without these artifacts is not reproducible.
+
+### Continuous learning policy
+
+Do not update weights from a live user conversation. New source material must be rights-reviewed, parsed, validated, represented in the knowledge store, converted into reviewed training examples, trained with replay, and evaluated against locked previous knowledge before a new version is promoted.
