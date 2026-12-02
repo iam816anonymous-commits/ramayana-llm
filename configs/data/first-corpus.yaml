@@ -1,0 +1,37 @@
+# First-corpus policy; source IDs are defined in data/manifests/source_registry.json.
+# No source is automatically cleared for commercial training by this config.
+schema_version: 1
+dataset:
+  name: ramayana_first_corpus
+  source_registry: data/manifests/source_registry.json
+  output_dir: data/processed/first_corpus
+  source_policy:
+    require_training_approval: true
+    preserve_source_and_edition: true
+    preserve_kanda_sarga_verse: true
+    deduplicate_exact_and_normalized_text: true
+    split_unit: kanda_sarga
+  sources:
+    - id: venkatreddy_ramayana_book
+      use: primary_sanskrit_lm
+      languages: ["sa"]
+      fields: ["shloka_text"]
+      include: true
+      note: "Primary text; source-level rights review must be completed before training."
+    - id: ashutosh_valmiki_dataset
+      use: translation_and_record_crosscheck
+      languages: ["en", "iast"]
+      fields: ["transliteration", "translation", "explanation"]
+      include: false
+      optional_ablation: true
+      note: "Enable only after rights and quality review; overlapping Sanskrit is not appended as a second copy."
+    - id: vishvasa_ramayanam
+      use: recension_audit_only
+      languages: ["sa"]
+      fields: ["text"]
+      include: false
+      note: "No declared repository license found; not a training source until permission is established."
+  excluded_duplicate_sources:
+    - repository: lakshaykumar-smartdata/Valmiki_Ramayan_Dataset
+      use: schema_partition_crosscheck_only
+      reason: "README attributes its dataset to Ashutosh-Vijay."
