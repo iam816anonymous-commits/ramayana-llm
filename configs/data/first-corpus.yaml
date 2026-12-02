@@ -15,7 +15,7 @@ dataset:
     - id: venkatreddy_ramayana_book
       use: primary_sanskrit_lm
       languages: ["sa"]
-      fields: ["shloka_text"]
+      fields: ["slokas"]
       include: true
       note: "Primary text; source-level rights review must be completed before training."
     - id: ashutosh_valmiki_dataset
