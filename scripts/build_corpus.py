@@ -72,16 +72,24 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
         for row in rows: out.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 def build(source: Path, output: Path, validation_percent: int = 5) -> dict[str, int]:
-    seen: set[str] = set()
+    canonical: dict[str, dict[str, Any]] = {}
     train: list[dict[str, Any]] = []
     valid: list[dict[str, Any]] = []
     removed = 0
+    provenance_fields = (
+        "source_id", "edition_id", "kanda", "sarga", "verse",
+        "verse_index", "source_kanda_number", "source_chapter_number", "source_file",
+    )
     for row in iter_records(source):
         key = clean(row["text"])
-        if key in seen:
+        if key in canonical:
+            canonical[key]["duplicate_provenance"].append(
+                {field: row[field] for field in provenance_fields}
+            )
             removed += 1
             continue
-        seen.add(key)
+        row["duplicate_provenance"] = []
+        canonical[key] = row
         row["split"] = split_for_sarga(row["kanda"], row["sarga"], validation_percent)
         (valid if row["split"] == "validation" else train).append(row)
     if not train:
